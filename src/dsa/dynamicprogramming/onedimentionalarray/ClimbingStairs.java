@@ -34,13 +34,12 @@ public class ClimbingStairs {
      * @return number of distinct ways to climb to the top
      */
     public int climbStairs(int n) {
-        if (n <= 2) {
+        if (n <= 1) {
             return n;
         }
 
-        int first = 1, second = 2;
-        int result;
-        for (int i = 3; i <= n; i++) {
+        int first = 1, second = 1, result = 0;
+        for (int i = 2; i <= n; i++) {
             result = first + second;
 
             first = second;

@@ -52,11 +52,11 @@ public class PrintAllSubsequencesWithSumK {
 
         // Pick nums[index]: add to the list and to the running sum
         subsequence.add(nums[index]);
-        subsequenceSum(nums, k, index+1, subsequence, sum + nums[index]);
+        subsequenceSum(nums, k, index + 1, subsequence, sum + nums[index]);
 
         // Backtrack, then do not pick nums[index]
         subsequence.removeLast();
-        subsequenceSum(nums, k, index+1, subsequence, sum);
+        subsequenceSum(nums, k, index + 1, subsequence, sum);
     }
 
     /**

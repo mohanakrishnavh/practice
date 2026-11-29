@@ -77,13 +77,13 @@ public class NinjaTraining {
      * @param points 2D array of points for each task on each day
      * @return maximum points achievable
      */
-    public static int maxPoints2(int[][] points) {
+    public static int maxPointsTopDown(int[][] points) {
         int[][] dp = new int[points.length][points[0].length + 1];
         for (int i = 0; i < points.length; i++) {
             Arrays.fill(dp[i], -1);
         }
 
-        return maxPoints2(points.length - 1, 3, points, dp);
+        return maxPointsTopDownHelper(points.length - 1, 3, points, dp);
     }
 
     /**
@@ -95,7 +95,7 @@ public class NinjaTraining {
      * @param dp memoization table
      * @return maximum points from current day onwards
      */
-    private static int maxPoints2(int day, int last, int[][] points, int[][]dp) {
+    private static int maxPointsTopDownHelper(int day, int last, int[][] points, int[][]dp) {
         if (dp[day][last] != -1) {
             return dp[day][last];
         }
@@ -133,12 +133,9 @@ public class NinjaTraining {
      * @param points 2D array of points for each task on each day
      * @return maximum points achievable
      */
-    public static int maxPoints3(int[][] points) {
+    public static int maxPointsBottomUp(int[][] points) {
         int n = points.length;
         int[][] dp = new int[n][4];
-        for (int i = 0; i < points.length; i++) {
-            Arrays.fill(dp[i], -1);
-        }
 
         // Initializing the base case
         dp[0][0] = Math.max(points[0][1], points[0][2]);
@@ -161,8 +158,35 @@ public class NinjaTraining {
         return dp[n-1][3];
     }
 
+    public static int maxPointsSpaceOptimized(int[][] points) {
+        // Initialize the base case
+        int[] prev = new int[4];
+        prev[0] = Math.max(points[0][1], points[0][2]);
+        prev[1] = Math.max(points[0][0], points[0][2]);
+        prev[2] = Math.max(points[0][0], points[0][1]);
+        prev[3] = Math.max(Math.max(points[0][0], points[0][1]), points[0][2]);
+
+        for (int day = 1; day < points.length; day++) {
+            int[] temp = new int[4];
+            for (int last = 0; last < 4; last++) {
+                for (int task = 0; task < 3; task++) {
+                    if (task != last) {
+                        temp[last] = Math.max(temp[task], points[day][task] + prev[task]);
+                    }
+                }
+            }
+
+            prev = temp;
+        }
+
+        return prev[3];
+    }
+
     public static void main(String[] args) {
         int[][] points = new int[][]{{1,2,5}, {3 ,1 ,1} ,{3,3,3}};
-        System.out.println(maxPoints3(points));
+        System.out.println(maxPointsBottomUp(points));
+
+        points = new int[][]{{10, 50, 1}, {5, 100, 1}};
+        System.out.println(maxPointsSpaceOptimized(points));
     }
 }
