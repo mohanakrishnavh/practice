@@ -55,7 +55,7 @@ public class FrequencySort {
 
         int[] frequencySortedNums = new int[nums.length];
         int idx = 0;
-        while (maxHeap.size() > 0) {
+        while (!maxHeap.isEmpty()) {
             int[] frequencyNumberPair = maxHeap.poll();
             int frequency = frequencyNumberPair[0];
 

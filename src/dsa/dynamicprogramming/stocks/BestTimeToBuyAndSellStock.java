@@ -30,18 +30,41 @@ public class BestTimeToBuyAndSellStock {
      * @param prices array of stock prices
      * @return maximum profit achievable
      */
-    public static int maxProfit(int[] prices) {
-        if (prices.length == 0) {
-            return 0;
-        }
-
-        int profit = 0, min = prices[0];
+    public int maxProfit(int[] prices) {
+        int min = prices[0], profit = 0, maxProfit = 0;
         for (int i = 1; i < prices.length; i++) {
-            int cost = prices[i] - min;
-            profit = Math.max(profit, cost);
+            profit = prices[i] - min;
+            maxProfit = Math.max(maxProfit, profit);
             min = Math.min(min, prices[i]);
         }
 
-        return profit;
+        return maxProfit;
+    }
+
+    /**
+     * Test driver covering the LeetCode examples and edge cases.
+     *
+     * @param args unused command-line arguments
+     */
+    public static void main(String[] args) {
+        int[][] inputs = {
+                {7, 1, 5, 3, 6, 4},  // Example 1: buy at 1 (day 2), sell at 6 (day 5)
+                {7, 6, 4, 3, 1},     // Example 2: prices only fall, so no transaction
+                {5},                 // a single day: can't buy and sell
+                {1, 2},              // two days, price rises
+                {2, 1},              // two days, price falls
+                {3, 3, 3},           // flat prices
+                {1, 2, 3, 4, 5},     // rising every day: buy first day, sell last day
+                {2, 4, 1},           // the lowest price is last, too late to sell after it
+                {3, 8, 1, 9},        // a later, lower buy gives the best profit
+        };
+        int[] expected = {5, 0, 0, 1, 0, 0, 4, 2, 8};
+
+        BestTimeToBuyAndSellStock solver = new BestTimeToBuyAndSellStock();
+        for (int t = 0; t < inputs.length; t++) {
+            int result = solver.maxProfit(inputs[t]);
+            System.out.println((result == expected[t] ? "PASS" : "FAIL") + " - " + java.util.Arrays.toString(inputs[t])
+                    + " (expected " + expected[t] + ", got " + result + ")");
+        }
     }
 }

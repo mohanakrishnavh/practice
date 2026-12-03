@@ -41,11 +41,12 @@ public class BinaryTreeMaximumPathSum {
         }
 
         // To deal with negative nodes
-        int leftSum = Math.max(maxPathSumHelper(root.left, result), 0);
-        int rightSum = Math.max(maxPathSumHelper(root.right, result), 0);
+        int left = Math.max(maxPathSumHelper(root.left, result), 0);
+        int right = Math.max(maxPathSumHelper(root.right, result), 0);
 
-        result[0] = Math.max(result[0], leftSum + rightSum + root.val);
+        result[0] = Math.max(result[0], left + right + root.val);
 
-        return Math.max(leftSum, rightSum) + root.val;
+        // We have to pick left or right subtree, we can't ignore it in left to leaf path
+        return Math.max(left, right) + root.val;
     }
 }
