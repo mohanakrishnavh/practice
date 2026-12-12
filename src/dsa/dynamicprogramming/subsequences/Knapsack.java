@@ -28,22 +28,22 @@ import java.util.Arrays;
 public class Knapsack {
     // Approach 1 : Recursion
     public static int getMaxProfit(int[] wt, int[] val, int W) {
-        return getMaxProfit(wt, val, wt.length-1, W);
+        return getMaxProfit(wt, val, wt.length - 1, W);
     }
 
-    private static int getMaxProfit(int[] wt, int[] val, int index, int W) {
-        if (index == 0) {
-            if (wt[index] <= W) {
-                return val[index];
+    private static int getMaxProfit(int[] wt, int[] val, int idx, int W) {
+        if (idx == 0) {
+            if (wt[idx] <= W) {
+                return val[idx];
             }
 
             return 0;
         }
 
         int take = Integer.MIN_VALUE;
-        int notTake = getMaxProfit(wt, val, index - 1, W);
-        if (wt[index] <= W) {
-            take = val[index] + getMaxProfit(wt, val, index-1, W - wt[index]);
+        int notTake = getMaxProfit(wt, val, idx - 1, W);
+        if (wt[idx] <= W) {
+            take = val[idx] + getMaxProfit(wt, val, idx - 1, W - wt[idx]);
         }
 
         return Math.max(take, notTake);
@@ -56,30 +56,27 @@ public class Knapsack {
             Arrays.fill(dp[i], -1);
         }
 
-        return getMaxProfit2(wt, val, wt.length-1, W, dp);
+        return getMaxProfit2(wt, val, wt.length - 1, W, dp);
     }
 
-    private static int getMaxProfit2(int[] wt, int[] val, int index, int W, int[][] dp) {
-        if (index == 0) {
-            if (wt[index] <= W) {
-                return val[index];
-            }
-
-            return 0;
+    private static int getMaxProfit2(int[] wt, int[] val, int idx, int W, int[][] dp) {
+        if (idx == 0) {
+            dp[0][W] = (wt[idx] <= W) ? val[idx] : 0;
+            return dp[0][W];
         }
 
-        if (dp[index][W] != -1) {
-            return dp[index][W];
+        if (dp[idx][W] != -1) {
+            return dp[idx][W];
         }
 
         int take = Integer.MIN_VALUE;
-        int notTake = getMaxProfit(wt, val, index - 1, W);
-        if (wt[index] <= W) {
-            take = val[index] + getMaxProfit(wt, val, index-1, W - wt[index]);
+        int notTake = getMaxProfit(wt, val, idx - 1, W);
+        if (wt[idx] <= W) {
+            take = val[idx] + getMaxProfit(wt, val, idx-1, W - wt[idx]);
         }
 
-        dp[index][W] = Math.max(take, notTake);
-        return dp[index][W];
+        dp[idx][W] = Math.max(take, notTake);
+        return dp[idx][W];
     }
 
     // Approach 3 : Bottom - Up
@@ -106,50 +103,50 @@ public class Knapsack {
 
     // Approach 4 : Bottom - Up + Space Optimization
      public static int getMaxProfit4(int[] wt, int[] val, int W) {
-        int[] previous = new int[W+1];
+        int[] prev = new int[W + 1];
         for (int i = wt[0]; i <= W; i++) {
-            previous[i] = val[0];
+            prev[i] = val[0];
         }
 
         for (int i = 1; i < wt.length; i++) {
-            int[] current = new int[W+1];
+            int[] current = new int[W + 1];
 
             for (int w = 1; w <= W; w++) {
                 int take = Integer.MIN_VALUE;
-                int notTake = previous[w];
+                int notTake = prev[w];
                 if (wt[i] <= w) {
-                    take = val[i] + previous[w - wt[i]];
+                    take = val[i] + prev[w - wt[i]];
                 }
 
                 current[w] = Math.max(take, notTake);
             }
 
-            previous = current;
+            prev = current;
         }
 
-        return previous[W];
+        return prev[W];
     }
 
     // Approach 5 : Bottom - Up + Space Optimization (single array)
     public static int getMaxProfit5(int[] wt, int[] val, int W) {
-        int[] previous = new int[W+1];
+        int[] dp = new int[W+1];
         for (int i = wt[0]; i <= W; i++) {
-            previous[i] = val[0];
+            dp[i] = val[0];
         }
 
         for (int i = 1; i < wt.length; i++) {
             for (int w = W; w >= 0; w--) {
                 int take = Integer.MIN_VALUE;
-                int notTake = previous[w];
+                int notTake = dp[w];
                 if (wt[i] <= w) {
-                    take = val[i] + previous[w - wt[i]];
+                    take = val[i] + dp[w - wt[i]];
                 }
 
-                previous[w] = Math.max(take, notTake);
+                dp[w] = Math.max(take, notTake);
             }
         }
 
-        return previous[W];
+        return dp[W];
     }
 
     public static void main(String[] args) {

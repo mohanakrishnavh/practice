@@ -216,7 +216,7 @@ public class CountSubsetsWithSumK {
     // Accept nums[i] value 0
     // Approach 2: Bottom - Up + Space Optimization
     public static int countSubsets7(int[] arr, int sum) {
-        int[] previous = new int[sum+1];
+        int[] previous = new int[sum + 1];
         previous[0] = arr[0] == 0 ? 2 : 1;
 
         if (arr[0] != 0 && arr[0] <= sum) {
@@ -224,8 +224,8 @@ public class CountSubsetsWithSumK {
         }
 
         for (int index = 1; index < arr.length; index++) {
-            int[] current = new int[sum+1];
-            for (int s = 1; s <= sum; s++) {
+            int[] current = new int[sum + 1];
+            for (int s = 0; s <= sum; s++) {
                 int notPick = previous[s];
                 int pick = 0;
                 if (arr[index] <= s) {

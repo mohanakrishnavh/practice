@@ -32,13 +32,27 @@ public class MinimumSubsetSumDifference {
      * <p>Space Complexity: O(sum/2)
      * 
      * @param arr input array
-     * @param n array length
      * @return minimum absolute difference between two subset sums
      */
-    public static int minSubsetSumDifference(int[] arr, int n) {
-        int sum = Arrays.stream(arr).sum();
-        int k = sum / 2;
+    public int minDifference(int[] arr) {
+        int k = 0;
+        for (int j : arr) {
+            k += j;
+        }
 
+        boolean[] subsetSums = hasSubsetSum(arr, k);
+        int minDiff = Integer.MAX_VALUE;
+        for (int i = 0; i <= k/2; i++) {
+            if (subsetSums[i]) {
+                int sum2 = Math.abs(k - i);
+                minDiff = Math.min(minDiff, Math.abs(sum2 - i));
+            }
+        }
+
+        return minDiff == Integer.MAX_VALUE ? 0 : minDiff;
+    }
+
+    public static boolean[] hasSubsetSum(int[] arr, int k) {
         boolean[] previous = new boolean[k + 1];
         previous[0] = true;
 
@@ -63,13 +77,6 @@ public class MinimumSubsetSumDifference {
             previous = current;
         }
 
-        // The first true in the array will give us a subset sum equal to k
-        int firstSubsetSum = previous.length - 1;
-        while (!previous[firstSubsetSum]) {
-            firstSubsetSum--;
-        }
-
-
-        return Math.abs(firstSubsetSum - (sum - firstSubsetSum));
+        return previous;
     }
 }

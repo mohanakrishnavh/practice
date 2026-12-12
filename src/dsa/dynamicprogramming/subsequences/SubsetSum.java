@@ -49,7 +49,7 @@ public class SubsetSum {
 
     // Approach 2 : Memoization
     public static boolean hasSubsetSum2(int[] arr, int k) {
-        int[][] dp = new int[arr.length][k+1];
+        int[][] dp = new int[arr.length][k + 1];
         for (int i = 0; i < arr.length; i++) {
             Arrays.fill(dp[i], -1);
         }
@@ -86,7 +86,10 @@ public class SubsetSum {
         for (int i = 0; i < arr.length; i++) {
             dp[i][0] = true;
         }
-        dp[0][arr[0]] = true;
+
+        if (arr[0] <= k) {
+            dp[0][arr[0]] = true;
+        }
 
         for (int index = 1; index < arr.length; index++) {
             for (int target = 1; target <= k; target++) {
@@ -105,7 +108,7 @@ public class SubsetSum {
 
     // Approach 4 : Space Optimization
     public static boolean hasSubsetSum4(int[] arr, int k) {
-        boolean[] previous = new boolean[k+1];
+        boolean[] previous = new boolean[k + 1];
         previous[0] = true;
 
         if (arr[0] <= k) {
@@ -113,7 +116,7 @@ public class SubsetSum {
         }
 
         for (int index = 1; index < arr.length; index++) {
-            boolean[] current = new boolean[k+1];
+            boolean[] current = new boolean[k + 1];
             current[0] = true;
 
             for (int target = 1; target <= k; target++) {

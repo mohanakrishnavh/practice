@@ -34,7 +34,7 @@ public class CoinChange {
                 return target/coins[0];
             }
 
-            return (int)Math.pow(10,9);
+            return (int) 1e9;
         }
 
         int notTake = minCoinsHelper(coins, index-1, target);
@@ -70,7 +70,7 @@ public class CoinChange {
         }
 
         int notTake = minCoinsHelper2(coins, index-1, target, dp);
-        int take = (int) Math.pow(10, 9);
+        int take = Integer.MAX_VALUE;
         if (coins[index] <= target) {
             take = 1 + minCoinsHelper2(coins, index, target - coins[index], dp);
         }
@@ -86,14 +86,14 @@ public class CoinChange {
             if (t % coins[0] == 0) {
                 dp[0][t] = t/coins[0];
             } else {
-                dp[0][t] = (int) Math.pow(10, 9);
+                dp[0][t] = (int) 1e9;
             }
         }
 
         for (int i = 1; i < coins.length; i++) {
             for (int t = 0; t <= target; t++) {
-                int notTake = dp[i-1][t];
-                int take = (int) Math.pow(10, 9);
+                int notTake = dp[i - 1][t];
+                int take = Integer.MAX_VALUE;
                 if (coins[i] <= t) {
                     take = 1 + dp[i][t - coins[i]];
                 }
@@ -103,7 +103,7 @@ public class CoinChange {
         }
 
         int numberOfCoins = dp[coins.length-1][target];
-        if (numberOfCoins >= (int) Math.pow(10, 9)) {
+        if (numberOfCoins >= (int) 1e9) {
             return -1;
         }
 
@@ -112,12 +112,12 @@ public class CoinChange {
 
     // Approach 4: Tabulation (Bottom - Up) + Space Optimization
     public static int minCoins4(int[] coins, int target) {
-        int[] previous = new int[target+1];
+        int[] previous = new int[target + 1];
         for (int t = 0; t <= target; t++) {
             if (t % coins[0] == 0) {
                 previous[t] = t/coins[0];
             } else {
-                previous[t] = (int) Math.pow(10, 9);
+                previous[t] = (int) 1e9;
             }
         }
 
@@ -125,7 +125,7 @@ public class CoinChange {
             int[] current = new int[target+1];
             for (int t = 0; t <= target; t++) {
                 int notTake = previous[t];
-                int take = (int) Math.pow(10, 9);
+                int take = Integer.MAX_VALUE;
                 if (coins[i] <= t) {
                     take = 1 + current[t - coins[i]];
                 }
@@ -136,15 +136,38 @@ public class CoinChange {
         }
 
         int numberOfCoins = previous[target];
-        if (numberOfCoins >= (int) Math.pow(10, 9)) {
+        if (numberOfCoins >= (int) 1e9) {
             return -1;
         }
 
         return numberOfCoins;
     }
 
+    // Approach 5: Tabulation (Bottom - Up) + Space Optimization (single array)
+    public static int minCoins5(int[] coins, int amount) {
+        int n = coins.length;
+        int[] dp = new int[amount + 1];
+        for (int a = 0; a <= amount; a++) {
+            dp[a] = (a % coins[0] == 0) ? a/coins[0] : (int) 1e9;
+        }
+
+        for (int i = 1; i < n; i++) {
+            for (int a = 0; a <= amount; a++) {
+                int notTake = dp[a];
+                int take = Integer.MAX_VALUE;
+                if (coins[i] <= a) {
+                    take = 1 + dp[a - coins[i]];
+                }
+
+                dp[a] = Math.min(take, notTake);
+            }
+        }
+
+        return dp[amount] >= (int) 1e9 ? - 1 : dp[amount];
+    }
+
     public static void main(String[] args) {
         int[] coins = new int[]{9, 6, 5, 1};
-        System.out.println(minCoins4(coins, 11));
+        System.out.println(minCoins5(coins, 11));
     }
 }

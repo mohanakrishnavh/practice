@@ -50,7 +50,7 @@ public class KClosestNumbers {
 
         int[] kClosestNumbers = new int[k];
         int index = 0;
-        while (maxHeap.size() > 0) {
+        while (!maxHeap.isEmpty()) {
             kClosestNumbers[index++] = maxHeap.poll()[1];
         }
 
