@@ -26,7 +26,7 @@ public class LongestSubstringWithKUniqueCharacters {
      * @return the maximum length, or 0 if the string is null/empty or no such substring exists
      */
     public static int lengthOfLongestSubstring(String s, int k) {
-        if (s == null || s.length() == 0) {
+        if (s == null || s.isEmpty()) {
             return 0;
         }
 

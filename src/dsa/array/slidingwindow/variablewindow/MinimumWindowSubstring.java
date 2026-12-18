@@ -26,48 +26,46 @@ public class MinimumWindowSubstring {
      * @param t the string whose characters (with multiplicity) must be covered
      * @return the smallest such substring, or an empty string if none exists
      */
-    public static String minimumWindow(String s, String t) {
-        int start = -1;
-        int end = -1;
-        int minLength = Integer.MAX_VALUE;
-
-        int length1 = s.length();
-        int length2 = t.length();
-
-        Map<Character, Integer> countMap = new HashMap<>();
-        for (int i = 0; i < length2; i++) {
-            countMap.put(t.charAt(i), countMap.getOrDefault(t.charAt(i), 0) + 1);
+    public static String minWindow(String s, String t) {
+        Map<Character, Integer> frequency = new HashMap<>();
+        char ch;
+        for (int i = 0; i < t.length(); i++) {
+            ch = t.charAt(i);
+            frequency.put(ch, frequency.getOrDefault(ch, 0) + 1);
         }
 
-        int count = countMap.size();
-        int i = 0;
-        int j = 0;
-        while (j < length1) {
-            char ch = s.charAt(j);
-            if (countMap.containsKey(ch)) {
-                countMap.put(ch, countMap.get(ch) - 1);
+        int count = frequency.size();
+        int start = -1, end = -1, minLength = Integer.MAX_VALUE;
+        int i = 0, j = 0;
+        while(j < s.length()) {
+            ch = s.charAt(j);
+            if (frequency.containsKey(ch)) {
+                frequency.put(ch, frequency.get(ch) - 1);
 
-                if (countMap.get(ch) == 0) {
+                if (frequency.get(ch) == 0) {
                     count--;
                 }
             }
 
-            while (count == 0) {
+            while(count == 0) {
                 if (j - i + 1 < minLength) {
                     start = i;
                     end = j + 1;
-                    minLength = end - start + 1;
+                    minLength = j - i + 1;
                 }
 
                 ch = s.charAt(i);
-                if (countMap.containsKey(ch)) {
-                    countMap.put(ch, countMap.get(ch) + 1);
-                    if (countMap.get(ch) > 0) {
+                if (frequency.containsKey(ch)) {
+                    frequency.put(ch, frequency.get(ch) + 1);
+
+                    if (frequency.get(ch) == 1) {
                         count++;
                     }
                 }
+
                 i++;
             }
+
             j++;
         }
 
@@ -84,6 +82,6 @@ public class MinimumWindowSubstring {
      * @param args unused command-line arguments
      */
     public static void main(String[] args) {
-        System.out.println(minimumWindow("ADOBECODEBANC", "ABC"));
+        System.out.println(minWindow("ADOBECODEBANC", "ABC"));
     }
 }
